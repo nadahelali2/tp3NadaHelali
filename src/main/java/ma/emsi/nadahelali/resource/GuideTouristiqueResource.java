@@ -1,10 +1,12 @@
 package ma.emsi.nadahelali.resource;
 
 import jakarta.inject.Inject;
+import jakarta.ws.rs.DefaultValue;
 import jakarta.ws.rs.GET;
 import jakarta.ws.rs.Path;
 import jakarta.ws.rs.PathParam;
 import jakarta.ws.rs.Produces;
+import jakarta.ws.rs.QueryParam;
 import ma.emsi.nadahelali.llm.LlmClientForGuideTouristique;
 
 @Path("/guide")
@@ -17,14 +19,18 @@ public class GuideTouristiqueResource {
      * Retourne les informations touristiques sur une ville ou un pays.
      *
      * @param lieu nom de la ville ou du pays
+     * @param nb nombre d'endroits à visiter
      * @return informations touristiques au format JSON
      */
     @GET
     @Path("lieu/{ville_ou_pays}")
     @Produces("application/json")
     public String endroitsDeVisite(
-            @PathParam("ville_ou_pays") String lieu) {
+            @PathParam("ville_ou_pays") String lieu,
+            @QueryParam("nb") @DefaultValue("2") int nb) {
 
-        return llmClient.envoyerRequete(lieu);
+        return llmClient.envoyerRequete(
+                lieu + " : indique exactement " + nb + " endroits à visiter."
+        );
     }
 }
